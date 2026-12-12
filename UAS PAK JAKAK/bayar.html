@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir Pembayaran - Dimsum & Tahu Bakso</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="animasi.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-warning" href="index.html">🥟 DIMSUM & TAHU BAKSO</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="katalog.html">Katalog</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="bayar.html">Bayar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                  
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-5">
+        <div class="container" style="max-width: 600px;">
+            <div class="card shadow border-0 p-4 rounded-3">
+                <div class="card-body">
+                    <h2 class="fw-bold text-center text-dark mb-4">Kasir Pembelian Online</h2>
+                    
+                    <form id="checkoutForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="custName">Nama Pemesan</label>
+                            <input type="text" class="form-control" id="custName" required placeholder="Ketik nama Anda">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="foodType">Pilih Menu Kuliner</label>
+                            <select class="form-select" id="foodType" required>
+                                <option value="" selected disabled>-- Pilih Menu --</option>
+                                <option value="20000">Dimsum Mentai - Rp 20.000</option>
+                                <option value="2000">Tahu Bakso Topping - Rp 2.000</option>
+                                <option value="10000">Kebab Sultan - Rp 10.000</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold" for="porsiQty">Jumlah Porsi / Box</label>
+                            <input type="number" class="form-control" id="porsiQty" value="1" min="1" required>
+                        </div>
+                        <div class="p-3 bg-light rounded-3 mb-4 border-start border-danger border-4">
+                            <span class="text-muted d-block small">Total Nota Tagihan:</span>
+                            <h3 class="fw-bold text-danger mb-0" id="grandTotal">Rp 0</h3>
+                        </div>
+
+                        <button type="submit" class="btn btn-danger w-100 fw-bold py-2 shadow-sm" id="checkoutButton">Proses Pemesanan Kuliner</button>
+                    </form>
+
+                    <div id="notifBayar" class="alert alert-warning mt-4 d-none" role="status" aria-live="polite">
+                        Pesanan berhasil dicatat sebagai simulasi website. Pembayaran belum diproses sungguhan.
+                    </div>
+                    <a href="katalog.html" class="btn btn-link mt-2 px-0">← Kembali ke katalog</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white text-center py-4 mt-auto border-top border-warning border-3">
+        <div class="container">
+            <p class="mb-1">&copy; 2026 Kedai Dimsum & Tahu Bakso Topping. All Rights Reserved.</p>
+            <small class="text-muted">Proyek Kuliner Mandiri - UAS TIK Pemrograman Web</small>
+        </div>
+    </footer>
+
+    <script>
+        const foodType = document.getElementById("foodType");
+        const porsiQty = document.getElementById("porsiQty");
+        const grandTotal = document.getElementById("grandTotal");
+
+        function hitungTotalBelanja() {
+            const hargaItem = Number(foodType.value) || 0;
+            const jumlahPorsi = Number(porsiQty.value);
+            const totalBayar = Number.isInteger(jumlahPorsi) && jumlahPorsi > 0
+                ? hargaItem * jumlahPorsi
+                : 0;
+            grandTotal.textContent = "Rp " + totalBayar.toLocaleString("id-ID");
+        }
+
+        const produkDipilih = new URLSearchParams(window.location.search).get("produk");
+        const produkHarga = {
+            "dimsum-mentai": "20000",
+            "tahu-bakso": "2000",
+            "kebab-sultan": "10000"
+        };
+
+        if (produkDipilih && Object.prototype.hasOwnProperty.call(produkHarga, produkDipilih)) {
+            foodType.value = produkHarga[produkDipilih];
+        }
+
+        foodType.addEventListener("change", hitungTotalBelanja);
+        porsiQty.addEventListener("input", hitungTotalBelanja);
+        hitungTotalBelanja();
+
+        document.getElementById("checkoutForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            const button = document.getElementById("checkoutButton");
+            const notification = document.getElementById("notifBayar");
+            button.disabled = true;
+            button.textContent = "Mencatat pesanan...";
+
+            window.setTimeout(() => {
+                notification.classList.remove("d-none");
+                button.disabled = false;
+                button.textContent = "Proses Pemesanan Kuliner";
+            }, 500);
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="animasi.js" defer></script>
+</body>
+</html>

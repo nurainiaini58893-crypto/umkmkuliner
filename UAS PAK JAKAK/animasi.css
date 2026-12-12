@@ -1,0 +1,168 @@
+:root {
+    --motion-fast: 180ms;
+    --motion-normal: 320ms;
+    --motion-slow: 520ms;
+    --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animasi-ready .navbar {
+    animation: principle-staging var(--motion-slow) var(--motion-ease) both;
+}
+
+.animasi-ready .hero-banner,
+.animasi-ready main,
+.animasi-ready section,
+.animasi-ready footer {
+    animation: principle-pose-in var(--motion-slow) var(--motion-ease) both;
+}
+
+.animasi-ready .card,
+.animasi-ready .btn,
+.animasi-ready form,
+.animasi-ready blockquote,
+.animasi-ready .bg-light.p-4 {
+    transition:
+        transform var(--motion-normal) var(--motion-ease),
+        box-shadow var(--motion-normal) var(--motion-ease),
+        opacity var(--motion-normal) var(--motion-ease);
+}
+
+.animasi-ready .card:hover,
+.animasi-ready blockquote:hover,
+.animasi-ready .bg-light.p-4:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 0.9rem 1.8rem rgba(23, 59, 77, 0.16) !important;
+}
+
+.animasi-ready .btn:hover {
+    transform: translateY(-3px) scale(1.035);
+}
+
+.animasi-ready .btn:active,
+.animasi-ready .btn.is-squashed {
+    transform: scale(0.94);
+}
+
+.animasi-ready .nav-link {
+    position: relative;
+    transition: color var(--motion-fast) ease, transform var(--motion-fast) ease;
+}
+
+.animasi-ready .nav-link::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0.15rem;
+    left: 0;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--motion-normal) var(--motion-ease);
+}
+
+.animasi-ready .nav-link:hover,
+.animasi-ready .nav-link:focus-visible {
+    transform: translateY(-2px);
+}
+
+.animasi-ready .nav-link:hover::after,
+.animasi-ready .nav-link:focus-visible::after,
+.animasi-ready .nav-link.active::after {
+    transform: scaleX(1);
+}
+
+.animasi-ready .navbar-brand {
+    animation: principle-arc var(--motion-slow) var(--motion-ease) both;
+}
+
+.animasi-ready .form-control:focus,
+.animasi-ready .form-select:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.18);
+}
+
+.animasi-ready .alert:not(.d-none),
+.animasi-ready #notifBayar:not(.d-none) {
+    animation: principle-follow-through var(--motion-slow) var(--motion-ease) both;
+}
+
+.animasi-ready .card.is-revealed,
+.animasi-ready form.is-revealed,
+.animasi-ready blockquote.is-revealed,
+.animasi-ready .bg-light.p-4.is-revealed {
+    animation: principle-pose-in var(--motion-slow) var(--motion-ease) both;
+}
+
+.animasi-ready .is-secondary-action {
+    animation: principle-secondary var(--motion-normal) var(--motion-ease);
+}
+
+@keyframes principle-staging {
+    from {
+        opacity: 0;
+        transform: translateY(-18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes principle-pose-in {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes principle-follow-through {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    70% {
+        opacity: 1;
+        transform: translateY(3px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes principle-arc {
+    from {
+        opacity: 0;
+        transform: translateX(-16px) rotate(-2deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) rotate(0);
+    }
+}
+
+@keyframes principle-secondary {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animasi-ready *,
+    .animasi-ready *::before,
+    .animasi-ready *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 1ms !important;
+    }
+}
